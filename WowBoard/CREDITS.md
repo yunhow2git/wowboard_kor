@@ -1,6 +1,6 @@
 # Credits
 
-제작 : 윤하우  
+제작 : 윤하우-아즈샤라  
 AI 슬롭 제작 전문
 
 The game window's 크레딧 button lists the mahjong tile art, sound effects, chess and janggi pieces, Heroic and Mythic AI authors and addon creator.
