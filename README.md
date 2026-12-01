@@ -5,9 +5,9 @@
 
 ## 설치
 
-1. [WOWboard 1.0.0 ZIP](downloads/WOWboard-1.0.0.zip)을 내려받습니다. 본섭과 포에버서버에 같은 ZIP을 사용합니다.
+1. [최신 릴리스](https://github.com/yunhow2git/wowboard_kor/releases/latest)에서 설치 ZIP을 내려받습니다. 본섭과 포에버서버에 같은 ZIP을 사용합니다.
 2. 플레이할 클라이언트의 `Interface/AddOns/` 아래에 `WowBoard` 폴더를 넣습니다.
-3. 게임을 시작하거나 `/reload`한 뒤 미니맵의 중(中) 아이콘을 누릅니다. `/wmj`로도 창을 열 수 있습니다. 멀티플레이는 파티원 모두 같은 버전을 권장합니다.
+3. 게임을 시작하거나 `/reload`한 뒤 미니맵의 중(中) 아이콘을 누릅니다. `/wmj`로도 창을 열 수 있습니다. 멀티플레이에는 파티원 모두 같은 프로토콜 버전의 WOWboard 사용이 필수입니다.
 
 ## 플레이 화면
 

@@ -60,6 +60,28 @@ local function tableFor(count,lossy)
     end
     return apps,pump,online,traffic
 end
+-- A cached room can outlive the host version that advertised it.
+do
+    local clients,step=tableFor(2)
+    local host,guest=unpack(clients)
+    local other=setmetatable({Multiplayer=false,Wire=setmetatable({VERSION=W.VERSION-1},{__index=W})},{__index=M})
+    love.filesystem.load('WowBoard/Net/Multiplayer.lua')('WowBoard',other)
+    other.Multiplayer.attach(guest,guest.net.io)
+    local id=host.net.io.id
+    A.action(host,'mp-host'); step(2)
+    check(not guest.net.rooms[id],'incompatible room is not advertised as joinable')
+    local session=host.net.room.session
+    guest.net.rooms[id]={host=id,session=session,state='lobby',at=guest.net.clock}
+    other.Multiplayer.control(guest,'mp-join:'..id)
+    check(guest.net.joining,'cached room sends a join request')
+    other.Multiplayer.receive(guest,id,{kind='error',session=session..'-old',version=W.VERSION},'WHISPER')
+    check(guest.net.joining,'a late rejection for another room is ignored')
+    step(2)
+    check(not host.net.room.members[2].name and not host.net.peers[guest.net.io.id],'incompatible guest gets no seat or peer')
+    check(not guest.net.room and not guest.net.joining and not guest.net.rooms[id],'rejection clears pending join and stale room')
+    eq(guest.net.message,'애드온 버전이 다릅니다. 모두 같은 버전으로 업데이트하세요.','version rejection is visible before timeout')
+end
+
 -- Joining a room reserves the local session until joined or timed out.
 do
     local clients,step=tableFor(2)

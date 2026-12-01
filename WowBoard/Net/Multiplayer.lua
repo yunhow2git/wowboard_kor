@@ -17,6 +17,7 @@ local N,W,G=M.Multiplayer or {},M.Wire,M.Game
 M.Multiplayer=N
 N.HEARTBEAT=8; N.TIMEOUT=30; N.RETRY=6
 local CONTROL={prio=true}
+local VERSION_MISMATCH="애드온 버전이 다릅니다. 모두 같은 버전으로 업데이트하세요."
 local function integer(v,min,max) return type(v)=="number" and v%1==0 and v>=min and v<=max end
 local function send(n,target,p,channel,reuseId,opts)
     p.version=W.VERSION
@@ -416,11 +417,18 @@ end
 function N.receive(app,sender,p,channel)
     local n=app.net
     if not n or sender==n.io.id or not member(n,sender) or type(p.kind)~="string" then return end
+    local r=n.room
     if p.version~=W.VERSION then
-        if p.kind=="join" then send(n,sender,{kind="error",message="애드온 버전이 다릅니다. 모두 같은 버전으로 업데이트하세요."},nil,nil,CONTROL) end
+        if channel~="WHISPER" then return end
+        if p.kind=="join" and owner(n) and p.session==r.session then
+            control(n,sender,{kind="error",session=r.session,message=VERSION_MISMATCH})
+        elseif p.kind=="error" and n.joining and sender==n.joining.host
+                and (p.session==nil or p.session==n.joining.session) then
+            -- Older hosts omitted the session on version errors.
+            n.joining=nil; n.rooms[sender]=nil; n.message=VERSION_MISMATCH; n.dirty=true
+        end
         return
     end
-    local r=n.room
     if p.kind=="discover" then if owner(n) then advert(n,sender) end; return end
     if p.kind=="advert" then
         if p.host==sender and type(p.session)=="string" and #p.session<=96 and (p.state=="lobby" or p.state=="playing") then
