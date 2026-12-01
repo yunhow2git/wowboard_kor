@@ -10,7 +10,7 @@ from wow_textures import save_tga
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets/pieces"
-OUTPUT = ROOT / "WowMahjong/Media/Skin"
+OUTPUT = ROOT / "WowBoard/Media/Skin"
 INKSCAPE = shutil.which("inkscape") or str(
     Path(os.environ.get("ProgramFiles", "")) / "Inkscape/bin/inkscape.com")
 

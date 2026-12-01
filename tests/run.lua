@@ -427,7 +427,7 @@ for _,mode in ipairs({'ai-win','multi','draw','abort'}) do
         end
     end
 end
-check(love.filesystem.load('WowMahjong/UI/WoW.lua')~=nil,'WoW adapter parses')
+check(love.filesystem.load('WowBoard/UI/WoW.lua')~=nil,'WoW adapter parses')
 checks=checks+love.filesystem.load('tests/wow_adapter.lua')(M)
 checks=checks+love.filesystem.load('tests/board_games.lua')(M)
 checks=checks+love.filesystem.load('tests/riichi_auto.lua')(M)

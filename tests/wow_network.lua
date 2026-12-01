@@ -26,8 +26,8 @@ env.CreateFrame=function()
     function frame:SetScript(event,callback) self.scripts[event]=callback end
     frames[#frames+1]=frame; return frame
 end
-local chunk=assert(love.filesystem.load('WowMahjong/Net/WoW.lua'))
-setfenv(chunk,env)('WowMahjong',isolated)
+local chunk=assert(love.filesystem.load('WowBoard/Net/WoW.lua'))
+setfenv(chunk,env)('WowBoard',isolated)
 local app=M.App.new(91); local renders=0
 isolated.WoWNetwork.attach(app,function() renders=renders+1 end)
 check(app.net~=nil,'duplicate registered prefix is valid')

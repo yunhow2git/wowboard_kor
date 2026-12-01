@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 from wow_textures import save_tga
 
-SKIN = Path(__file__).resolve().parents[1] / "WowMahjong/Media/Skin"
+SKIN = Path(__file__).resolve().parents[1] / "WowBoard/Media/Skin"
 WOOD, INK = "#dcb87b", "#644829"
 
 

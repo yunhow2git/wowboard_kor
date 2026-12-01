@@ -127,12 +127,12 @@ adapterM.Scene.build = function(state)
 end
 local load = love and love.filesystem and love.filesystem.load or loadfile
 local F = assert(load('tests/fixtures.lua'))(M)
-setfenv(assert(load('WowMahjong/UI/WoW.lua')), env)('WowMahjong', adapterM)
+setfenv(assert(load('WowBoard/UI/WoW.lua')), env)('WowBoard', adapterM)
 eq(env.SLASH_WOWMAHJONG1, '/mahjong', 'long slash command')
 eq(env.SLASH_WOWMAHJONG2, '/wmj', 'short slash command')
 local function fire(frame,event,name) frame.scripts.OnEvent(frame,event,name) end
 local startup = env.WowMahjongLauncherEvents
-fire(startup,'ADDON_LOADED','WowMahjong')
+fire(startup,'ADDON_LOADED','WowBoard')
 fire(startup,'PLAYER_LOGIN')
 local launcher = assert(env.WowMahjongMinimapButton)
 eq(launcher.parent, env.Minimap, 'fallback is discoverable by direct-child collectors')
@@ -146,10 +146,10 @@ lateEnv.CreateFrame = function(kind, name, parent)
     if name then lateEnv[name] = frame end
     return frame
 end
-setfenv(assert(load('WowMahjong/UI/WoW.lua')), lateEnv)('WowMahjong', adapterM)
+setfenv(assert(load('WowBoard/UI/WoW.lua')), lateEnv)('WowBoard', adapterM)
 check(not rawget(lateEnv, 'WowMahjongMinimapButton'), 'waits for a delayed minimap')
 local lateEvents = assert(lateEnv.WowMahjongLauncherEvents)
-fire(lateEvents,'ADDON_LOADED','WowMahjong')
+fire(lateEvents,'ADDON_LOADED','WowBoard')
 lateEvents.scripts.OnEvent(lateEvents, 'PLAYER_LOGIN')
 check(not rawget(lateEnv, 'WowMahjongMinimapButton'), 'login without minimap remains safe')
 lateEnv.Minimap = object('Frame', env.UIParent)
@@ -165,14 +165,14 @@ libs['LibDataBroker-1.1']={NewDataObject=function(_,name,data)
 end}
 lateEnv.LibStub=function(name) return libs[name] end
 fire(lateEvents,'ADDON_LOADED','BrokerProvider')
-check(objects.WowMahjong and lateLauncher:IsShown(),'broker-only display and native fallback')
+check(objects.WowBoard and lateLauncher:IsShown(),'broker-only display and native fallback')
 libs['LibDBIcon-1.0']={
     IsRegistered=function(_,name) return buttons[name]~=nil end,
     Register=function(_,name,data,db) assert(not buttons[name]); buttons[name]={data=data,db=db} end,
 }
 lateEnv.WowMahjongSettings={theme='horde',minimap={minimapPos=130}}
 fire(lateEvents,'ADDON_LOADED','IconProvider')
-local collected = assert(buttons.WowMahjong)
+local collected = assert(buttons.WowBoard)
 eq(collected.data.type,'launcher','collector identifies a launcher')
 eq(collected.db,lateEnv.WowMahjongSettings.minimap,'collector uses saved icon settings')
 eq(collected.db.minimapPos,130,'saved icon position retained')
@@ -193,10 +193,10 @@ readyEnv.CreateFrame=function(kind,name,parent)
     return frame
 end
 objects,buttons={},{}
-setfenv(assert(load('WowMahjong/UI/WoW.lua')),readyEnv)('WowMahjong',adapterM)
-fire(readyEnv.WowMahjongLauncherEvents,'ADDON_LOADED','WowMahjong')
-check(buttons.WowMahjong and not rawget(readyEnv,'WowMahjongMinimapButton'),'standard registration without a second button')
-eq(buttons.WowMahjong.db.minimapPos,225,'new icon starts at lower left')
+setfenv(assert(load('WowBoard/UI/WoW.lua')),readyEnv)('WowBoard',adapterM)
+fire(readyEnv.WowMahjongLauncherEvents,'ADDON_LOADED','WowBoard')
+check(buttons.WowBoard and not rawget(readyEnv,'WowMahjongMinimapButton'),'standard registration without a second button')
+eq(buttons.WowBoard.db.minimapPos,225,'new icon starts at lower left')
 check(not env.WowMahjongWindow and not app, 'launcher does not start a game at login')
 launcher.scripts.OnEnter(launcher)
 check(env.GameTooltip:IsShown(), 'launcher shows tooltip before opening game')
@@ -647,10 +647,10 @@ app.confirmNewGame=nil; app.paused=false; app.page='table'; refresh()
 audioCalls={}
 M.App.action(app,'option:tsumo'); refresh(); refresh()
 eq(#audioCalls,1,'native win sound is not repeated on redraw')
-eq(audioCalls[1][1],'Interface\\AddOns\\WowMahjong\\Media\\Audio\\win.ogg','native sound path')
+eq(audioCalls[1][1],'Interface\\AddOns\\WowBoard\\Media\\Audio\\win.ogg','native sound path')
 eq(audioCalls[1][2],'SFX','uses effects volume channel')
 app.playSound('Media/Audio/'..M.Audio.files.matchWin,'matchWin')
-eq(audioCalls[2][1],[[Interface\AddOns\WowMahjong\Media\Audio\board-win.ogg]],'board victory uses its own bundled sound')
+eq(audioCalls[2][1],[[Interface\AddOns\WowBoard\Media\Audio\board-win.ogg]],'board victory uses its own bundled sound')
 eq(audioCalls[2][2],'SFX','board victory respects effects volume')
 root:Hide(); app.announcement.serial=app.announcement.serial+1; refresh()
 eq(#audioCalls,2,'hidden window does not play sounds')

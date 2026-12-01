@@ -27,7 +27,7 @@ def main():
     from PIL import Image
     from wow_textures import save_tga
     png_dir = ROOT / "assets" / "tiles"
-    tga_dir = ROOT / "WowMahjong" / "Media" / "Tiles"
+    tga_dir = ROOT / "WowBoard" / "Media" / "Tiles"
     png_dir.mkdir(parents=True, exist_ok=True)
     tga_dir.mkdir(parents=True, exist_ok=True)
     if "--offline" in sys.argv:
@@ -56,7 +56,7 @@ def main():
                 save_tga(canvas, output_dir / f"{name}.tga")
     if "--offline" not in sys.argv:
         license_text = urllib.request.urlopen(f"{BASE}/LICENSE.md", timeout=30).read()
-        (ROOT / "WowMahjong" / "TILE-LICENSE.md").write_bytes(license_text)
+        (ROOT / "WowBoard" / "TILE-LICENSE.md").write_bytes(license_text)
     manifest = {"repository": "https://github.com/FluffyStuff/riichi-mahjong-tiles",
                 "revision": REVISION, "license": "CC0-1.0", "files": files}
     (ROOT / "assets" / "manifest.json").write_text(

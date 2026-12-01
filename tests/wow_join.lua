@@ -36,8 +36,8 @@ for _,scenario in ipairs({'same-realm','cross-realm-short','cross-realm-full'}) 
             function frame:SetScript(event,fn) self.scripts[event]=fn end
             frames[index]=frame; return frame
         end
-        local chunk=assert(love.filesystem.load('WowMahjong/Net/WoW.lua'))
-        setfenv(chunk,env)('WowMahjong',isolated)
+        local chunk=assert(love.filesystem.load('WowBoard/Net/WoW.lua'))
+        setfenv(chunk,env)('WowBoard',isolated)
         clients[index]=M.App.new(600+index)
         isolated.WoWNetwork.attach(clients[index],function() end)
     end

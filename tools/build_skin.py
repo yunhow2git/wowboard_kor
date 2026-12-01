@@ -13,7 +13,7 @@ parser.add_argument('--theme',choices=('horde','alliance'),default='horde')
 ALLIANCE=parser.parse_args().theme=='alliance'
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'WowMahjong' / 'Media' / 'Skin'
+OUT = ROOT / 'WowBoard' / 'Media' / 'Skin'
 OUT.mkdir(parents=True, exist_ok=True)
 
 def rounded(size, box, radius):

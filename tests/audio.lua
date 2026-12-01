@@ -7,7 +7,7 @@ local function check(v,m) checks=checks+1; assert(v,m) end
 local function appFor(g)
     local app=A.new(701); app.game=g; app.heard={}
     app.playSound=function(path,key)
-        check(love.filesystem.getInfo('WowMahjong/'..path)~=nil,'bundled sound exists: '..path)
+        check(love.filesystem.getInfo('WowBoard/'..path)~=nil,'bundled sound exists: '..path)
         app.heard[#app.heard+1]=key
     end
     return app

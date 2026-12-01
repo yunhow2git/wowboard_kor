@@ -3,9 +3,9 @@
 ## Notes: Party riichi mahjong, chess, Go, gomoku and janggi with party multiplayer and practice AI.
 ## Notes-koKR: 파티 리치마작과 체스·바둑·오목·장기. 모든 게임을 파티원과 멀티로 하거나 연습 AI와 둘 수 있습니다.
 ## Author: WOWboard contributors
-## Version: 0.11.4
+## Version: 0.11.5
 ## SavedVariables: WowMahjongSettings
-## IconTexture: Interface\AddOns\WowMahjong\Media\Tiles\64\Chun.tga
+## IconTexture: Interface\AddOns\WowBoard\Media\Tiles\64\Chun.tga
 
 Core\Tiles.lua
 Core\Rules.lua

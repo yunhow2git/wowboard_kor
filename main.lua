@@ -5,7 +5,7 @@ local files = {
     "Core/BoardPieceAI.lua", "Core/GarboChess.lua", "Core/BoardGoAI.lua", "Core/BoardGomokuAI.lua", "Core/BoardPlay.lua", "Core/BoardNet.lua",
     "App.lua", "Audio.lua", "Net/Multiplayer.lua", "UI/Boards.lua", "UI/Scene.lua",
 }
-for _, file in ipairs(files) do love.filesystem.load("WowMahjong/" .. file)("WowMahjong", M) end
+for _, file in ipairs(files) do love.filesystem.load("WowBoard/" .. file)("WowBoard", M) end
 
 local app, nodes, fonts, textures = nil, {}, {}, {}
 local materials={}
@@ -29,7 +29,7 @@ local videoFPS=20
 
 local function font(size)
     if not fonts[size] then
-        fonts[size] = love.graphics.newFont("WowMahjong/" .. M.Scene.fonts.body, size)
+        fonts[size] = love.graphics.newFont("WowBoard/" .. M.Scene.fonts.body, size)
     end
     return fonts[size]
 end
@@ -46,7 +46,7 @@ end
 
 local function loadTile(name)
     if name == "Back" then
-        local texture = love.graphics.newImage("WowMahjong/Media/Skin/Back.png", { mipmaps = true })
+        local texture = love.graphics.newImage("WowBoard/Media/Skin/Back.png", { mipmaps = true })
         texture:setFilter("linear", "linear"); texture:setMipmapFilter("linear", 0)
         return texture
     end
@@ -187,7 +187,7 @@ function love.load(args)
     local sounds={}
     app.playSound=function(path)
         if not love.audio or capturePath then return end
-        if not sounds[path] then sounds[path]=love.audio.newSource("WowMahjong/"..path,"static") end
+        if not sounds[path] then sounds[path]=love.audio.newSource("WowBoard/"..path,"static") end
         sounds[path]:stop(); sounds[path]:play()
     end
     rebuild()
@@ -201,7 +201,7 @@ end
 local function material(name,x,y,w,h,alpha,tint)
     local g=love.graphics
     if not materials[name] then
-        local texture=g.newImage("WowMahjong/Media/Skin/"..name..".png",{mipmaps=true})
+        local texture=g.newImage("WowBoard/Media/Skin/"..name..".png",{mipmaps=true})
         texture:setFilter("linear","linear"); texture:setMipmapFilter("linear",0)
         materials[name]=texture
     end
