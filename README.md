@@ -13,11 +13,15 @@
 
 ![리치마작 대국 중 내 손패와 네 플레이어의 버림패](docs/screenshots/mahjong.png)
 
-| 체스 | 바둑 |
-| --- | --- |
-| ![체스 대국의 기물 배치와 이동 기록](docs/screenshots/chess.png) | ![바둑판의 흑백 돌과 착수 기록](docs/screenshots/go.png) |
-| **오목** | **장기** |
-| ![오목 대국의 흑백 돌과 착수 기록](docs/screenshots/gomoku.png) | ![장기 대국의 초·한 기물과 이동 기록](docs/screenshots/janggi.png) |
+![체스 대국의 기물 배치와 이동 기록](docs/screenshots/chess.png)
+
+![바둑판의 흑백 돌과 착수 기록](docs/screenshots/go.png)
+
+![오목 대국의 흑백 돌과 착수 기록](docs/screenshots/gomoku.png)
+
+![장기 대국의 초·한 기물과 이동 기록](docs/screenshots/janggi.png)
+
+![크레딧](docs/screenshots/credits.png)
 
 ## 저작권 및 배포
 
