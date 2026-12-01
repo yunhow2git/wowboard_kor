@@ -4,7 +4,7 @@
 
 ## 설치
 
-1. [WOWboard 0.11.4 ZIP](downloads/WOWboard-0.11.4.zip)을 내려받습니다. 리테일과 Forever에 같은 ZIP을 사용합니다.
+1. [WOWboard 0.11.4 ZIP](downloads/WOWboard-0.11.4.zip)을 내려받습니다. 본섭과 포에버서버에 같은 ZIP을 사용합니다.
 2. 플레이할 클라이언트의 `Interface/AddOns/` 아래에 `WowMahjong` 폴더를 넣습니다. 설치 후 경로는 `Interface/AddOns/WowMahjong/WowMahjong.toc`입니다.
 3. 게임을 시작하거나 `/reload`한 뒤 미니맵의 중(中) 아이콘을 누릅니다. `/wmj`로도 창을 열 수 있습니다. 멀티플레이는 파티원 모두 같은 버전을 권장합니다.
 
