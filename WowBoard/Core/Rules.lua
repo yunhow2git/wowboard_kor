@@ -1,4 +1,4 @@
--- Pure Lua riichi hand analysis and scoring. See RULES.md for table options.
+-- Pure Lua riichi hand analysis and scoring.
 local _, M = ...
 M.Rules = {}
 local R = M.Rules
