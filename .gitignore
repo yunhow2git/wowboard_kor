@@ -1,0 +1,10 @@
+.tools/
+__pycache__/
+dist/
+artifacts/
+.env
+.env.*
+!.env.example
+.venv/
+.codex/
+*.log

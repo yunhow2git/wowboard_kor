@@ -1,0 +1,32 @@
+## Interface: 120100, 120105, 16001
+## Title: WOWboard
+## Notes: Party riichi mahjong, chess, Go, gomoku and janggi with party multiplayer and practice AI.
+## Notes-koKR: 파티 리치마작과 체스·바둑·오목·장기. 모든 게임을 파티원과 멀티로 하거나 연습 AI와 둘 수 있습니다.
+## Author: WOWboard contributors
+## Version: 0.11.4
+## SavedVariables: WowMahjongSettings
+## IconTexture: Interface\AddOns\WowMahjong\Media\Tiles\64\Chun.tga
+
+Core\Tiles.lua
+Core\Rules.lua
+Core\Game.lua
+Core\AI.lua
+Core\BoardGames.lua
+Core\BoardPieces.lua
+Core\BoardStones.lua
+Core\BoardHardAI.lua
+Core\BoardPieceAI.lua
+Core\GarboChess.lua
+Core\BoardGoAI.lua
+Core\BoardGomokuAI.lua
+Core\BoardPlay.lua
+Core\BoardNet.lua
+Net\Wire.lua
+Net\Perspective.lua
+App.lua
+Audio.lua
+Net\Multiplayer.lua
+Net\WoW.lua
+UI\Boards.lua
+UI\Scene.lua
+UI\WoW.lua
